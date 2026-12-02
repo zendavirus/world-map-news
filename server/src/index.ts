@@ -63,7 +63,31 @@ app.get("/api/status", async (_req, res) => {
   });
 });
 
-app.get("/api/gpu", (_req, res) => {
+// Bản online (không có GPU) đọc GPU của người xem qua bản chạy trên máy họ: cho phép các trang trong
+// GPU_CORS_ORIGINS (phân tách bằng dấu phẩy, hỗ trợ "*.") gọi /api/gpu. Chỉ mở cho endpoint này.
+const GPU_ORIGINS = (process.env.GPU_CORS_ORIGINS ?? "https://world-map-news.onrender.com")
+  .split(",")
+  .map((s) => s.trim())
+  .filter(Boolean)
+  .map((o) => new RegExp(`^${o.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, "[a-z0-9-]+")}$`, "i"));
+
+function gpuCors(req: Request, res: Response) {
+  const origin = req.headers.origin;
+  if (origin && GPU_ORIGINS.some((re) => re.test(origin))) {
+    res.setHeader("Access-Control-Allow-Origin", origin);
+    res.setHeader("Access-Control-Allow-Private-Network", "true"); // Chrome: trang public gọi localhost
+  }
+  res.setHeader("Vary", "Origin");
+}
+
+app.options("/api/gpu", (req, res) => {
+  gpuCors(req, res);
+  res.setHeader("Access-Control-Allow-Methods", "GET");
+  res.sendStatus(204);
+});
+
+app.get("/api/gpu", (req, res) => {
+  gpuCors(req, res);
   res.setHeader("Cache-Control", "no-store");
   res.json(gpuSample());
 });

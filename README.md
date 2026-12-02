@@ -83,6 +83,11 @@ Bản online chạy trên [Render](https://render.com) (gói web service miễn 
 
 Người xem có thể đổi model trong ô chọn cạnh nút "Tạo tóm tắt AI".
 
+Đồng hồ GPU ở góc phải trên bản online: máy chủ Render không có GPU, nên trang đọc GPU của người xem theo thứ tự:
+1. Bản World Map News đang chạy trên máy họ (`npm run dev`, cổng 8787): hiện % GPU, VRAM, nhiệt độ như bản chạy trên máy. Bản trên máy chỉ cho phép các trang trong `GPU_CORS_ORIGINS` (mặc định `https://world-map-news.onrender.com`) đọc số liệu này.
+2. Không có bản trên máy nhưng có Ollama: chỉ hiện model đang nạp và VRAM nó chiếm, vì Ollama không cung cấp % GPU.
+3. Không có cả hai: ẩn đồng hồ.
+
 ### Triển khai
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/zendavirus/world-map-news)
 

@@ -8,7 +8,7 @@ import type { Cluster } from "./aggregate.js";
  * AI_PROVIDER để trống: dùng Claude nếu có key, nếu không thì thử Ollama.
  */
 // "browser": máy chủ chỉ dựng prompt; AI chạy trên GPU của người xem (Ollama trên máy họ hoặc WebGPU).
-// Dùng cho bản online (Hugging Face Spaces), nơi máy chủ không có GPU.
+// Dùng cho bản online (Render), nơi máy chủ không có GPU.
 export type Provider = "ollama" | "anthropic" | "browser";
 
 const ANTHROPIC_MODEL = process.env.ANTHROPIC_MODEL || "claude-opus-5-5";

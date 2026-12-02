@@ -82,7 +82,7 @@ const vi = {
   aiDetecting: "Đang kiểm tra GPU của máy…",
   aiNoLocal: "Máy này chưa chạy được AI: trình duyệt không hỗ trợ WebGPU và không tìm thấy Ollama. Hãy dùng Chrome/Edge bản mới, hoặc cài Ollama.",
   aiOllamaBlocked:
-    "Ollama đang chạy nhưng chặn trang này. Đặt biến môi trường OLLAMA_ORIGINS thành địa chỉ trang (ví dụ https://*.hf.space) rồi khởi động lại Ollama.",
+    "Ollama đang chạy nhưng chặn trang này. Đặt biến môi trường OLLAMA_ORIGINS thành địa chỉ trang (ví dụ https://*.onrender.com) rồi khởi động lại Ollama.",
   aiOllamaHint: "Mẹo: cài Ollama và đặt OLLAMA_ORIGINS để dùng model lớn hơn, nhanh hơn.",
   aiCloud: "Claude API",
   aiSlowHint: "AI đang chạy trên máy, có thể mất vài chục giây (lần đầu lâu hơn vì phải nạp model).",
@@ -184,7 +184,7 @@ const en: Dict = {
   aiDetecting: "Checking this computer's GPU…",
   aiNoLocal: "AI cannot run here: the browser has no WebGPU and Ollama was not found. Use a recent Chrome/Edge, or install Ollama.",
   aiOllamaBlocked:
-    "Ollama is running but blocks this page. Set the OLLAMA_ORIGINS environment variable to this site (e.g. https://*.hf.space) and restart Ollama.",
+    "Ollama is running but blocks this page. Set the OLLAMA_ORIGINS environment variable to this site (e.g. https://*.onrender.com) and restart Ollama.",
   aiOllamaHint: "Tip: install Ollama and set OLLAMA_ORIGINS to use a larger, faster model.",
   aiCloud: "Claude API",
   aiSlowHint: "Running on this machine; this can take a few dozen seconds (longer the first time while the model loads).",

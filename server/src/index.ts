@@ -15,7 +15,7 @@ const { startScheduler, onIngest, ingestState } = await import("./ingest/schedul
 const { aiStatus, summarize, buildPrompt, AiError } = await import("./summarize.js");
 const { gpuSample } = await import("./gpu.js");
 
-// Hugging Face Spaces (và nhiều host khác) truyền cổng qua PORT
+// Render (và nhiều host khác) truyền cổng qua PORT
 const PORT = Number(process.env.API_PORT || (process.env.NODE_ENV === "production" ? process.env.PORT : "") || 8787);
 const BACKFILL_HOURS = Math.min(168, Math.max(1, Number(process.env.BACKFILL_HOURS || 24)));
 

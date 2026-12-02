@@ -1,4 +1,4 @@
-# Bản online (Hugging Face Spaces hoặc bất kỳ host Docker nào).
+# Bản online (Render free qua render.yaml, hoặc bất kỳ host Docker nào; host tự đặt PORT).
 # Máy chủ không cần GPU: AI tóm tắt chạy trên GPU của người xem (Ollama trên máy họ hoặc WebGPU).
 FROM node:24-slim
 

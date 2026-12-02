@@ -4,7 +4,8 @@ import { syncRss } from "./rss.js";
 
 const STEP = 15 * 60;
 const RETENTION = 7 * 24 * 3600;
-const CONCURRENCY = 4;
+// Số file GDELT tải song song; host ít RAM (Render free 512 MB) nên đặt INGEST_CONCURRENCY=1
+const CONCURRENCY = Math.min(8, Math.max(1, Number(process.env.INGEST_CONCURRENCY || 4)));
 
 type Listener = () => void;
 const listeners = new Set<Listener>();

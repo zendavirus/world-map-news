@@ -1,0 +1,19 @@
+# Render Blueprint: dịch vụ web Docker miễn phí (512 MB RAM, ngủ sau 15 phút không có truy cập).
+# Tạo trên https://dashboard.render.com → New → Blueprint → chọn repo này.
+services:
+  - type: web
+    name: world-map-news
+    runtime: docker
+    plan: free
+    autoDeploy: true
+    healthCheckPath: /api/status
+    envVars:
+      - key: AI_PROVIDER
+        value: browser
+      # Gói free ít RAM: tải 6 giờ dữ liệu, mỗi lần một file
+      - key: BACKFILL_HOURS
+        value: "6"
+      - key: INGEST_CONCURRENCY
+        value: "1"
+      - key: NODE_OPTIONS
+        value: "--max-old-space-size=320"

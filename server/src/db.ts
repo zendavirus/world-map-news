@@ -4,7 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-// DATA_DIR: thư mục chứa news.db (mặc định server/data; trên Hugging Face Spaces dùng /data nếu có ổ lưu trữ)
+// DATA_DIR: thư mục chứa news.db (mặc định server/data; có thể trỏ tới ổ lưu trữ bền của host)
 const dataDir = process.env.DATA_DIR ? path.resolve(process.env.DATA_DIR) : path.resolve(here, "..", "data");
 fs.mkdirSync(dataDir, { recursive: true });
 

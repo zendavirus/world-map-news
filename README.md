@@ -84,6 +84,8 @@ Bản online chạy trên [Render](https://render.com) (gói web service miễn 
 Người xem có thể đổi model trong ô chọn cạnh nút "Tạo tóm tắt AI".
 
 ### Triển khai
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/zendavirus/world-map-news)
+
 1. Đăng nhập https://dashboard.render.com bằng tài khoản GitHub.
 2. Chọn **New → Blueprint**, chọn repo này. Render đọc [render.yaml](render.yaml) và tạo dịch vụ `world-map-news` ở gói **Free**.
 3. Mỗi lần đẩy lên nhánh `main`, Render tự build và triển khai lại.

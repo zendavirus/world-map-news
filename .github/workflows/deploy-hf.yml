@@ -1,0 +1,34 @@
+# Mỗi lần đẩy lên nhánh main, đồng bộ mã sang Hugging Face Space để bản online tự cập nhật.
+# Cần cấu hình trong GitHub repo (Settings → Secrets and variables → Actions):
+#   - Secret   HF_TOKEN  : access token Hugging Face có quyền "write"
+#   - Variable HF_SPACE  : tên Space, ví dụ "ten-ban/world-map-news"
+name: Deploy to Hugging Face Spaces
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    if: ${{ vars.HF_SPACE != '' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Thêm thông tin Space vào README và đẩy lên Hugging Face
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_SPACE: ${{ vars.HF_SPACE }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          {
+            printf -- '---\ntitle: World Map News\nemoji: 🗺️\ncolorFrom: blue\ncolorTo: gray\nsdk: docker\napp_port: 7860\npinned: false\nlicense: mit\nshort_description: Bản đồ tin tức thế giới theo thời gian thực (GDELT)\n---\n\n'
+            cat README.md
+          } > README.hf.md
+          mv README.hf.md README.md
+          git commit -am "Hugging Face Space metadata"
+          git push --force "https://user:${HF_TOKEN}@huggingface.co/spaces/${HF_SPACE}" HEAD:main
